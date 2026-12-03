@@ -3,8 +3,18 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\AdminGenreController;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\AdminAuthorController;
 
 Route::get('/genres', [GenreController::class, 'index']);
 
-use App\Http\Controllers\BookController;
+Route::get('/genres', [AdminGenreController::class, 'index']);
+Route::post('/genres', [AdminGenreController::class, 'store']);
 
+Route::get('/authors', [AdminAuthorController::class, 'index']);
+Route::post('/authors', [AdminAuthorController::class, 'store']);
+
+Route::get('/admin', function () {
+    return view('admin');
+});

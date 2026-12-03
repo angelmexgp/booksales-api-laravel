@@ -107,12 +107,44 @@
                 font-size: 40px;
             }
         }
+
+    form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+button {
+    padding: 14px 24px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1e40af;
+}
     </style>
 </head>
 
 <body>
 
 <div class="container">
+    <nav style="margin-bottom: 25px;">
+    <a href="/genres" style="margin-right: 20px; color: #2563eb;">Data Genre</a>
+    <a href="/authors" style="color: #2563eb;">Data Author</a>
+</nav>
 
     <div class="header">
         <div class="icon">📚</div>
@@ -122,6 +154,12 @@
     <p class="subtitle">
         Daftar genre buku yang tersedia
     </p>
+
+    <form action="/genres" method="POST">
+    @csrf
+    <input type="text" name="name" placeholder="Masukkan nama genre" required>
+    <button type="submit">Tambah Genre</button>
+</form>
 
     <table>
         <tr>
