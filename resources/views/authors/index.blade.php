@@ -82,6 +82,27 @@
         <button type="submit">Tambah Author</button>
     </form>
 
+    <div id="editForm" style="display:none; margin-bottom:20px;">
+    <h3>Edit Author</h3>
+
+    <form id="formEdit" method="POST">
+        @csrf
+        @method('PUT')
+
+        <input type="text" name="name" id="editName"
+            placeholder="Nama Author" required>
+
+        <input type="text" name="photo" id="editPhoto"
+            placeholder="Photo Author" required>
+
+        <textarea name="bio" id="editBio"
+            placeholder="Bio Author" required></textarea>
+
+        <button type="submit">Simpan Perubahan</button>
+        <button type="button" onclick="closeEdit()">Batal</button>
+    </form>
+</div>
+
     <h3>Daftar Author</h3>
 
     <table>
@@ -90,18 +111,52 @@
             <th>Nama</th>
             <th>Foto</th>
             <th>Biografi</th>
+            <th>Aksi</th>
         </tr>
 
         @foreach($authors as $author)
         <tr>
-            <td>{{ $author->id }}</td>
-            <td>{{ $author->name }}</td>
-            <td>{{ $author->photo }}</td>
-            <td>{{ $author->bio }}</td>
-        </tr>
+    <td>{{ $author->id }}</td>
+    <td>{{ $author->name }}</td>
+    <td>{{ $author->photo }}</td>
+    <td>{{ $author->bio }}</td>
+    <td>
+        <button type="button"
+            onclick="editAuthor({{ $author->id }}, this)"
+            data-name="{{ $author->name }}"
+            data-photo="{{ $author->photo }}"
+            data-bio="{{ $author->bio }}">
+            Edit
+        </button>
+
+        <form action="/authors/{{ $author->id }}" method="POST" style="display:inline;">
+            @csrf
+            @method('DELETE')
+
+            <button type="submit"
+                onclick="return confirm('Yakin ingin menghapus author ini?')">
+                Hapus
+            </button>
+        </form>
+    </td>
+</tr>
         @endforeach
     </table>
 </div>
+<script>
+    function editAuthor(id, button) {
+        document.getElementById('editForm').style.display = 'block';
 
+        document.getElementById('formEdit').action = '/authors/' + id;
+
+        document.getElementById('editName').value = button.dataset.name;
+        document.getElementById('editPhoto').value = button.dataset.photo;
+        document.getElementById('editBio').value = button.dataset.bio;
+    }
+
+    function closeEdit() {
+        document.getElementById('editForm').style.display = 'none';
+    }
+</script>
 </body>
 </html>

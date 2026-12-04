@@ -18,3 +18,9 @@ Route::post('/authors', [AdminAuthorController::class, 'store']);
 Route::get('/admin', function () {
     return view('admin');
 });
+
+Route::put('/genres/{id}', [AdminGenreController::class, 'update']);
+Route::delete('/genres/{id}', [AdminGenreController::class, 'destroy']);
+
+Route::put('/authors/{id}', [AdminAuthorController::class, 'update']);
+Route::delete('/authors/{id}', [AdminAuthorController::class, 'destroy']);

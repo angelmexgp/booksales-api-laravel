@@ -161,17 +161,51 @@ button:hover {
     <button type="submit">Tambah Genre</button>
 </form>
 
+    <div id="editForm" style="display:none; margin-bottom:20px;">
+    <h3>Edit Genre</h3>
+
+    <form id="formEdit" method="POST">
+        @csrf
+        @method('PUT')
+
+        <input type="text" name="name" id="editName"
+            placeholder="Nama Genre" required>
+
+        <button type="submit">Simpan Perubahan</button>
+
+        <button type="button" onclick="closeEdit()">Batal</button>
+    </form>
+</div>
+
     <table>
         <tr>
             <th>ID</th>
             <th>Nama Genre</th>
+            <th>Aksi</th>
         </tr>
 
-        @foreach ($genres as $genre)
+    @foreach ($genres as $genre)
         <tr>
-            <td>{{ $genre['id'] }}</td>
-            <td>{{ $genre['name'] }}</td>
-        </tr>
+    <td>{{ $genre->id }}</td>
+    <td>{{ $genre->name }}</td>
+    <td>
+        <button type="button"
+            onclick="editGenre({{ $genre->id }}, this)"
+            data-name="{{ $genre->name }}">
+            Edit
+        </button>
+
+        <form action="/genres/{{ $genre->id }}" method="POST" style="display:inline;">
+            @csrf
+            @method('DELETE')
+
+            <button type="submit"
+                onclick="return confirm('Yakin ingin menghapus genre ini?')">
+                Hapus
+            </button>
+        </form>
+    </td>
+</tr>
         @endforeach
     </table>
 
@@ -181,5 +215,18 @@ button:hover {
 
 </div>
 
+<script>
+    function editGenre(id, button) {
+        document.getElementById('editForm').style.display = 'block';
+
+        document.getElementById('formEdit').action = '/genres/' + id;
+
+        document.getElementById('editName').value = button.dataset.name;
+    }
+
+    function closeEdit() {
+        document.getElementById('editForm').style.display = 'none';
+    }
+</script>
 </body>
 </html>
